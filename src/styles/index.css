@@ -1,0 +1,49 @@
+@import './variables.css';
+
+.viewport-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.15), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.15), transparent 40%);
+}
+
+.mobile-viewport {
+    width: 100%;
+    max-width: 450px;
+    /* Max width for "mobile-first" on desktop */
+    height: 100%;
+    position: relative;
+    background-color: var(--bg-color);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 768px) {
+    .mobile-viewport {
+        height: calc(100vh - 40px);
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--glass-border);
+    }
+}
+
+/* Glass Utilities */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+}
